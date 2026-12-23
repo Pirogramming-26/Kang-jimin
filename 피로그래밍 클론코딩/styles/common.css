@@ -1,0 +1,229 @@
+body{
+    background: black;
+    color:white;
+}
+header{
+    background: black;
+    display:flex; flex-flow:row nowrap;
+    justify-content:space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+header a img {width:70px;}
+header .top_menu{display: flex; gap: 21px;}
+header .top_menu a{
+    color: white; font-size: 1.2rem;
+    transition: transform 0.1s;
+}
+header .top_menu a:hover{transform: translateY(-2px);}
+header .top_menu .active {color: #00cc00;}
+
+header .menu_hamburger {display:none; gap: 6px;}
+header .menu_hamburger span {
+    width: 30px;
+    height: 3px;
+    background: white;
+}
+header .menu_hamburger span:nth-child(1) {width: 15px;}
+header .menu_hamburger span:nth-child(2) {width: 30px;}
+header .menu_hamburger span:nth-child(3) {width: 22px;}
+
+header,
+main,
+footer .footer_inner {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+main .generation{
+    background:black;
+    display: flex; flex-flow: row nowrap;
+    align-items:center;
+    margin-bottom: 25px;
+    margin-top: 10px;
+}
+main .generation p{
+    width:60%;
+    color:white;
+    margin-left: 20%;
+    font-size: 25px;
+    text-align: center;
+}
+main .generation a{
+    color: white;
+    font-size: 20px;
+    width: 20%;
+    text-align: right;
+}
+main article {
+    background:#333333;
+    transition: transform 0.1s;
+}
+main article:hover{transform: translateY(-2px);}
+main article .image {
+    overflow: hidden;
+}
+
+main article .image img {
+    transition: transform 0.3s;
+}
+main article:hover .image img {
+    transform: scale(1.1);
+}
+
+main article .hamburger {
+    display: flex; 
+    flex-direction: column;
+    gap: 6px;
+    margin-left: auto;
+}
+
+main article .hamburger span {
+    width: 30px;
+    height: 3px;
+    background: #999999;
+    transition: width 0.3s;
+}
+main article:hover .hamburger span:nth-child(1) {
+    width: 15px;
+}
+main article:hover .hamburger span:nth-child(2) {
+    width: 30px;
+}
+main article:hover .hamburger span:nth-child(3) {
+    width: 15px;
+    align-self: flex-end;
+}
+
+footer{
+    background:#333333;
+    text-align:center;
+    padding-top: 40px;
+    margin-top: 40px;
+}
+
+footer .footer_inner {
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+}
+footer .info{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 auto;
+    width: fit-content;
+    gap: 15px;
+}
+footer .info .rule{
+    color:white;
+    transition: transform 0.1s;
+}
+footer .info .rule:hover{transform: translateY(-2px);}
+footer .info .info_icon{
+    display: flex;
+    gap:10px;
+    align-items: center;
+    color:white;
+}
+footer .info .info_icon a {
+    width: 36px;
+    height: 36px;
+    background: black;
+    border-radius: 50%;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s;
+}
+footer .info .info_icon a:hover{transform: translateY(-2px);}
+
+footer .info .info_icon a img {
+    width: 27px;
+    height: 27px;
+}
+footer .info .info_email{
+    display: flex; 
+    justify-content:center;
+    align-items: center;
+    gap:10px;
+    transition: transform 0.1s;
+}
+footer .info .info_email:hover{transform: translateY(-2px);}
+footer .info .info_email img{
+    color:white; 
+    width: 36px;
+    height: 36px;
+    background: black;
+    border-radius: 50%;
+    padding: 8px;
+}
+footer .info .info_email p{color:white;}
+
+footer .bottom_menu{
+    display: flex; 
+    justify-content: center;
+    gap: 0px;
+    margin: 40px 0;
+}
+footer .bottom_menu a {
+    color: white;
+    padding: 0 15px;
+    border-right: 1px solid #777;
+    transition: transform 0.1s;
+}
+
+footer .bottom_menu a span {
+    display: inline-block;
+}
+
+footer .bottom_menu a:hover span {
+    transform: translateY(-2px);
+}
+footer > p{
+    color:white;
+    background: #262626;
+    padding: 15px 0;
+    font-size: 0.9rem;
+}
+
+
+
+@media(max-width: 800px) {
+    header .top_menu {display: none;}
+    header .menu_hamburger {
+        display: flex;
+        flex-direction:column;
+    }
+    
+}
+
+@media(min-width: 1081px) {
+    footer .footer_inner {
+        display: flex;
+        flex-direction: row;
+        align-items:center;
+        justify-content:space-between;
+        padding: 0 50px 40px;
+        width: 90%;
+        margin: 0 auto;
+    }
+    footer .info {
+        margin: 0;
+    }
+
+    footer .bottom_menu {
+        margin: 0;
+    }
+}
+
+@media (max-width: 750px) {
+    footer .bottom_menu {
+        display: none;
+    }
+
+    footer .footer_inner {
+        padding-bottom: 40px;
+    }
+}
