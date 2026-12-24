@@ -1,0 +1,100 @@
+main .project_list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+main .project_list .project_card {
+    display: flex;
+    justify-content: flex-start;
+    background: #333333;
+    padding: 16px;
+    border-radius: 10px;
+    gap: 16px;
+}
+
+main .project_list .project_card .image {
+    width: 150px;
+    height: 110px;
+    background: white;
+    border-radius: 8px;
+    padding: 10px;   
+}
+
+main .project_list .project_card .image img {
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+main .project_list .project_card .content {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+    gap: 16px;
+}
+
+main .project_list .project_card .content .content_title {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+main .project_list .project_card .content .content_title p {}
+
+main .project_list .project_card .content .content_title p:nth-child(1) {
+    font-size: 1.5rem;
+    color: white;
+}
+
+main .project_list .project_card .content .content_title p:nth-child(2) {
+    color: rgba(255, 255, 255, 0.546);
+    line-height: 1.2rem;
+}
+
+main .project_list .project_card .content .content_member {
+    display: flex;
+    gap: 12px;
+    color: white;
+}
+
+main .project_list .project_card .content .content_member p {
+    background: #999999;
+    padding: 5px 8px;
+    color: black;
+    border-radius: 5px;
+}
+
+main .project_list .project_card .content .content_member p.leader {
+    color: white;
+    background: #2188a8;
+}
+
+@media (max-width: 650px) {
+
+    main .project_list .project_card {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    main .project_list .project_card .image {
+        margin: 0 auto;
+    }
+
+    main .project_list .project_card .content {
+        width: 100%;
+        text-align: center;
+    }
+
+    main .project_list .project_card .content .content_member {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    main .project_list .project_card .hamburger {
+        order: -1;
+        align-self: flex-end;
+    }
+}
