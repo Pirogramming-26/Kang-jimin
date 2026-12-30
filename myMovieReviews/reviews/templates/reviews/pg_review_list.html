@@ -1,0 +1,53 @@
+{% extends "reviews/base.html" %}
+
+{% block content %}
+<form method="get">
+    <label>정렬</label>
+    <select name="sort">
+        <option value="">기본</option>
+        <option value="title">제목순</option>
+        <option value="-stars">별점 높은 순</option>
+        <option value="runningtime">러닝타임 순</option>
+    </select>
+    <label id="genre">장르</label>
+    <select name="genre">
+        <option value="">전체</option>
+        <option value="action">Action</option>
+        <option value="comedy">Comedy</option>
+        <option value="drama">Drama</option>
+        <option value="romance">Romance</option>
+        <option value="war">War</option>
+        <option value="thriller">Thriller</option>
+    </select>
+    <button type="submit">적용</button>
+    <input type="text" name="q" placeholder="제목 검색" value="{{ query }}">
+</form>
+
+<div class="review-list">
+    {% for review in reviews %}
+    <div class="review-list-layout review-layout">
+        {% if review.poster %}
+        <img src="{{ review.poster.url }}" alt="{{ review.title }} 포스터" class="review-list-poster">
+        {% endif %}
+        <div class="review-list-text">
+            <a href="{% url 'reviews:pg_review_detail' review.id %}" class="blue-link">
+                {{review.title}}</a>
+
+            <p>
+                <span class="detail-label">개봉년도</span>
+                <span class="detail-value">{{ review.release_year }}년</span>
+            </p>
+            <p>
+                <span class="detail-label">장르</span>
+                <span class="detail-value">{{ review.genre }}</span>
+            </p>
+            <p>
+                <span class="detail-label">별점</span>
+                <span class="detail-value">{{ review.stars }}</span>
+            </p>
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
