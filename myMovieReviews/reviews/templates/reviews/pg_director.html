@@ -1,0 +1,37 @@
+{% extends "reviews/base.html" %}
+
+{% block content %}
+
+<h2 class="title">{{director.name}} <span>감독의 영화</span></h2>
+
+<div class="review-director">
+{% for review in director.reviews.all %}
+    <div class="review-director-layout review-layout">
+        <div class="review-director-content">
+            {% if review.poster %}
+            <img src="{{ review.poster.url }}" alt="{{ review.title }} 포스터" class="review-list-poster">
+            {% endif %}
+            <div class="review-director-text">
+                
+                <a href="{% url 'reviews:pg_review_detail' review.id %}" class="blue-link">
+                {{review.title}}</a>
+                <p>
+                    <span class="detail-label">개봉년도</span>
+                    <span class="detail-value">{{ review.release_year }}년</span>
+                </p>
+                <p>
+                    <span class="detail-label">장르</span>
+                    <span class="detail-value">{{ review.genre }}</span>
+                </p>
+                <p>
+                    <span class="detail-label">별점</span>
+                    <span class="detail-value">{{ review.stars }}</span>
+                </p>
+
+            </div>
+        </div>
+        
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

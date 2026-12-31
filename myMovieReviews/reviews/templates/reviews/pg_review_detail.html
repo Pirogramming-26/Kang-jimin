@@ -1,0 +1,43 @@
+{% extends "reviews/base.html" %}
+
+{% block content %}
+
+<h2 class="title">{{review.title}}</h2>
+<div class="review-detail-layout review-layout">
+    <div class="review-detail-content">
+        {% if review.poster %}
+        <img src="{{ review.poster.url }}" alt="{{ review.title }} 포스터 " class="review-detail-poster">
+        {% endif %}
+        <div class="review-detail-text">
+
+            <p>
+                <span class="detail-label">주연</span>
+                <span class="detail-value">{{ review.actor }}</span>
+            </p>
+            <p>
+                <span class="detail-label">감독</span>
+                <a href="{% url 'reviews:pg_director' review.director.id %}"
+                class="director">
+                    {{review.director.name}}</a>
+            </p>
+            <p>
+                <span class="detail-label">개봉년도</span>
+                <span class="detail-value">{{ review.release_year }}년</span>
+            </p>
+            <p>
+                <span class="detail-label">장르</span>
+                <span class="detail-value">{{ review.genre }}</span>
+            </p>
+            <p>
+                <span class="detail-label">별점</span>
+                <span class="detail-value">{{ review.stars }}</span>
+            </p>
+            <p>
+                <span class="detail-label">러닝타임</span>
+                <span class="detail-value">{{runtime_hours}}시간 {{runtime_minutes}}분</span>
+            </p>
+        </div>
+    </div>
+</div>
+<p id="bottom">{{review.content}}</p>
+{% endblock %}
