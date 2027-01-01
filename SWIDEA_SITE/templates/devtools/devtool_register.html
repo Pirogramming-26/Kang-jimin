@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% block heading %}개발툴 등록{% endblock %}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <p>
+        <label for="id_name">이름</label>
+        <input type="text" id="id_name" name="name" value="{{ devtool.name }}" maxlength="50" required>
+    </p>
+    <p>
+        <label for="id_kind">종류</label>
+        <input type="text" id="id_kind" name="kind" value="{{ devtool.kind }}" maxlength="50" required>
+    </p>
+    <p>
+        <label for="id_content">개발툴 설명</label>
+        <textarea id="id_content" name="content" required>{{ devtool.content }}</textarea>
+    </p>
+    <button type="submit" class="btn btn-save">저장</button>
+    {% block cancel %}<a href="{% url 'devtool-list' %}" class="btn btn-back">취소</a>{% endblock %}
+</form>
+{% endblock %}

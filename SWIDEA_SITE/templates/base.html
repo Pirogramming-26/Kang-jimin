@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWIDEA_SITE</title>
+  <style>
+    /* 공통 본문과 제목 */
+    body {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+      font-family: "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      color: #243340;
+    }
+
+    main {
+      margin-top: 36px;
+      overflow-wrap: anywhere;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    h2 { margin: 24px 0 12px; font-size: 21px; }
+    p { margin: 12px 0; }
+    .badge { color: #566674; }
+
+    /* 상단 메뉴 */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 18px 0;
+      border-bottom: 1px solid #d7e0e5;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+
+    nav a {
+      color: #243340;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    nav a:first-child {
+      margin-right: auto;
+      font-size: 19px;
+      color: #006d65;
+    }
+
+    /* 링크와 버튼 */
+    a { color: #006d65; text-underline-offset: 3px; }
+    a:hover { text-decoration: underline; }
+
+    button, .btn-back, main > a {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid #006d65;
+      border-radius: 6px;
+      background-color: #006d65;
+      color: white;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    nav button, .btn-back, main > a, button[data-action] {
+      background-color: white;
+      color: #006d65;
+    }
+
+    .btn-back { margin-left: 8px; }
+    main > a { margin: 16px 6px 0 0; }
+    .btn-delete { background-color: #b23434; border-color: #b23434; }
+
+    /* 등록, 수정, 회원가입, 로그인 */
+    main form {
+      max-width: 580px;
+      margin: 24px 0;
+    }
+
+    form p { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; }
+
+    input, textarea, select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #b8c6ce;
+      border-radius: 6px;
+      background-color: white;
+      color: #243340;
+      font: inherit;
+    }
+
+    textarea { min-height: 130px; resize: vertical; }
+    select { cursor: pointer; }
+    .helptext, form ul { font-size: 14px; color: #566674; }
+    .errorlist { color: #b23434; }
+
+    /* 아이디어 목록과 상세 */
+    .idea-search {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+    }
+
+    .idea-search select { width: 150px; }
+    .idea-search input { width: 240px; flex-grow: 1; min-width: 0; }
+    select[name="sort"] { margin-left: auto; }
+
+    .idea-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .idea-layout {
+      position: relative;
+      box-sizing: border-box;
+      flex-grow: 1;
+      width: 280px;
+      min-width: 0;
+      max-width: 340px;
+      padding: 18px;
+      border: 1px solid #d7e0e5;
+      border-radius: 10px;
+    }
+
+    .idea-img img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      margin-bottom: 16px;
+      object-fit: contain;
+      background-color: #f3f6f8;
+      border-radius: 6px;
+    }
+
+    .idea-layout h2 { margin: 0 42px 12px 0; font-size: 19px; }
+    .idea-content p { margin: 8px 0 0; }
+    button[data-action] { padding: 3px 10px; }
+    output { margin: 0 5px; }
+
+    .idea-img button {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+    }
+
+    button[aria-pressed="true"] { color: #945700; background-color: #fff4cf; }
+
+    .idea-detail-image {
+      display: block;
+      max-width: 100%;
+      max-height: 400px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+
+    /* 개발툴 목록 */
+    table {
+      width: 100%;
+      margin-top: 24px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #d7e0e5;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background-color: #f3f6f8; }
+    th:last-child { width: 50%; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'home' %}">My SW Idea Manage</a>
+    <a href="{% url 'idea-register' %}">아이디어 등록</a>
+    <a href="{% url 'idea-list' %}">아이디어 관리</a>
+    <a href="{% url 'devtool-register' %}">개발툴 등록</a>
+    <a href="{% url 'devtool-list' %}">개발툴 관리</a>
+
+    {% if user.is_authenticated %}
+      <span>{{ user.nickname|default:user.username }}님</span>
+      <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">로그아웃</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">로그인</a>
+      <a href="{% url 'signup' %}">회원가입</a>
+    {% endif %}
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    // 목록과 상세에서 같은 방식으로 찜과 관심도 요청을 보냅니다.
+    async function updateIdea(event) {
+      const button = event.currentTarget;
+      const loginUrl = "{% url 'login' %}?next=" + encodeURIComponent(location.pathname + location.search);
+      {% if not user.is_authenticated %}
+        location.href = loginUrl;
+        return;
+      {% endif %}
+
+      const action = button.dataset.action;
+      const controls = action === "star" ? [button] : button.parentElement.querySelectorAll("button");
+      controls.forEach(control => control.disabled = true);
+      try {
+        const response = await fetch(button.dataset.url, {
+          method: "POST",
+          headers: {"X-CSRFToken": "{{ csrf_token }}"},
+          body: new URLSearchParams({action}),
+        });
+        // 화면을 연 뒤 로그인이 만료되면 현재 페이지로 돌아올 수 있게 합니다.
+        if (response.redirected) {
+          location.href = loginUrl;
+          return;
+        }
+        if (!response.ok) throw new Error("저장 실패");
+        const data = await response.json();
+        if (action === "star") {
+          button.textContent = data.is_starred ? "★" : "☆";
+          button.setAttribute("aria-pressed", data.is_starred);
+        } else {
+          button.parentElement.querySelector("output").textContent = data.interest;
+        }
+      } catch {
+        alert("변경을 저장하지 못했습니다. 다시 시도해 주세요.");
+      } finally {
+        controls.forEach(control => control.disabled = false);
+      }
+    }
+
+    document.querySelectorAll("button[data-action]").forEach(button => {
+      button.addEventListener("click", updateIdea);
+    });
+  </script>
+</body>
+</html>

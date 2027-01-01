@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Idea Detail</h1>
+    <span class="badge">아이디어 세부 내용 페이지입니다.</span>
+    <br>
+    
+<h2>
+    {{ idea.title }}
+    <button type="button" id="star-button" data-action="star" data-url="{% url 'idea-star' idea.pk %}"
+            aria-label="{{ idea.title }} 찜" aria-pressed="{{ is_starred|yesno:'true,false' }}">
+        {% if is_starred %}★{% else %}☆{% endif %}
+    </button>
+</h2>
+<p>등록일 {{ idea.created_at|date:"Y-m-d H:i" }}</p>
+
+{% if idea.image %}
+    <img
+        src="{{ idea.image.url }}"
+        alt="{{ idea.title }} 이미지"
+        class="idea-detail-image"
+    >
+{% endif %}
+
+<p>
+    <strong>개발툴:</strong>
+    {% if idea.devtool %}
+        <a href="{% url 'devtool-detail' idea.devtool.pk %}">
+            {{ idea.devtool.name }}
+        </a>
+    {% else %}
+        연결된 개발툴이 없습니다.
+    {% endif %}
+</p>
+
+<p><strong>관심도:</strong> {{ idea.interest }}</p>
+
+<div>
+    <strong>내용:</strong>
+    {{ idea.content|linebreaks }}
+</div>
+
+<a href="{% url 'idea-delete' idea.pk %}">삭제</a>
+<a href="{% url 'idea-list' %}">목록</a>
+<a href="{% url 'idea-update' idea.pk %}">수정</a>
+{% endblock %}
+
