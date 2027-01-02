@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Idea List</h1>
+<span class="badge">나의 아이디어를 잊지 말고 기록해보세요</span>
+
+<form method="get" class="idea-search" role="search">
+    <select name="field" aria-label="검색 범위">
+        <option value="all" {% if field == 'all' %}selected{% endif %}>제목 + 개발툴</option>
+        <option value="title" {% if field == 'title' %}selected{% endif %}>제목</option>
+        <option value="devtool" {% if field == 'devtool' %}selected{% endif %}>개발툴</option>
+    </select>
+    <input type="search" name="q" value="{{ q }}" placeholder="검색어를 입력하세요" aria-label="검색어">
+    <button type="submit">검색</button>
+    {% if q %}
+        <a href="{% url 'idea-list' %}{% if sort %}?sort={{ sort|urlencode }}{% endif %}">검색 초기화</a>
+    {% endif %}
+    <select name="sort" aria-label="정렬 기준" onchange="this.form.submit()">
+        <option value="">--정렬기준--</option>
+        <option value="stars" {% if sort == 'stars' %}selected{% endif %}>찜하기순</option>
+        <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>등록순</option>
+        <option value="latest" {% if sort == 'latest' %}selected{% endif %}>최신순</option>
+        <option value="name" {% if sort == 'name' %}selected{% endif %}>이름순</option>
+    </select>
+</form>
+
+<div class="idea-list">
+{% for idea in ideas %}
+<article class="idea-layout">
+    <div class="idea-img">
+        <button type="button" data-action="star" data-url="{% url 'idea-star' idea.pk %}"
+                aria-label="{{ idea.title }} 찜" aria-pressed="{% if idea.pk in starred_ids %}true{% else %}false{% endif %}">
+            {% if idea.pk in starred_ids %}★{% else %}☆{% endif %}
+        </button>
+        {% if idea.image %}
+            <img src="{{ idea.image.url }}" alt="{{ idea.title }} 썸네일">
+        {% endif %}
+    </div>
+    <h2><a href="{% url 'idea-detail' idea.pk %}">{{ idea.title }}</a></h2>
+    <div class="idea-content">
+        <p>예상 개발툴 {{ idea.devtool|default:"없음" }}</p>
+        <p>
+            아이디어 관심도
+            <button type="button" data-action="plus" data-url="{% url 'idea-interest' idea.pk %}" aria-label="관심도 증가">+</button>
+            <output>{{ idea.interest }}</output>
+            <button type="button" data-action="minus" data-url="{% url 'idea-interest' idea.pk %}" aria-label="관심도 감소">-</button>
+        </p>
+    </div>
+</article>
+{% empty %}
+    {% if q %}
+        <p>‘{{ q }}’에 대한 검색 결과가 없습니다.</p>
+    {% else %}
+        <p>게시글이 없습니다.</p>
+    {% endif %}
+{% endfor %}
+</div>
+
+{% endblock %}

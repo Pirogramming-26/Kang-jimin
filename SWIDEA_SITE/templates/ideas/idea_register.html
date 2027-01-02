@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% block heading %}아이디어 등록{% endblock %}</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <p>
+        <label for="id_title">아이디어명</label>
+        <input type="text" id="id_title" name="title" value="{{ idea.title }}" maxlength="50" required>
+    </p>
+    <p>
+        <label for="id_image">이미지</label>
+        {% if idea.image %}
+            현재 이미지 <a href="{{ idea.image.url }}">{{ idea.image.name }}</a>
+        {% endif %}
+        <input type="file" id="id_image" name="image" accept="image/*">
+    </p>
+    <p>
+        <label for="id_content">아이디어 설명</label>
+        <textarea id="id_content" name="content" required>{{ idea.content }}</textarea>
+    </p>
+    <p>
+        <label for="id_interest">아이디어 관심도</label>
+        <input type="number" id="id_interest" name="interest" min="0"
+               value="{% if idea %}{{ idea.interest }}{% else %}5{% endif %}" required>
+    </p>
+    <p>
+        <label for="id_devtool">예상 개발툴</label>
+        <select id="id_devtool" name="devtool" required>
+            <option value="">개발툴을 선택하세요</option>
+            {% for devtool in devtools %}
+                <option value="{{ devtool.pk }}" {% if idea.devtool_id == devtool.pk %}selected{% endif %}>
+                    {{ devtool.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+    {% if not devtools %}
+        <p><a href="{% url 'devtool-register' %}">개발툴을 먼저 등록해 주세요.</a></p>
+    {% endif %}
+    <button type="submit" class="btn btn-save">저장</button>
+    {% block cancel %}<a href="{% url 'idea-list' %}" class="btn btn-back">취소</a>{% endblock %}
+</form>
+{% endblock %}
